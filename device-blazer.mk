@@ -86,3 +86,6 @@ $(call soong_config_set,threadnetwork_apex,init_rc_namespace,device/google/muzel
 # VINTF
 DEVICE_PRODUCT_COMPATIBILITY_MATRIX_FILE += \
     $(DEVICE_PATH)/vintf/device_framework_matrix_product.xml
+
+PRODUCT_COPY_FILES += \
+    device/google/muzel/privapp-permissions-launcher3.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-launcher3.xml
