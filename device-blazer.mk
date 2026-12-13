@@ -89,3 +89,32 @@ DEVICE_PRODUCT_COMPATIBILITY_MATRIX_FILE += \
 
 PRODUCT_COPY_FILES += \
     device/google/muzel/privapp-permissions-launcher3.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-launcher3.xml
+
+# Android 18-inspired enhancements (PWA installer, desktop windowing & memory/ART tuning)
+PRODUCT_PRODUCT_PROPERTIES += \
+    persist.sys.webapp_installer.enabled=true \
+    persist.wm.debug.desktop_mode_2=true \
+    persist.wm.debug.caption_on_shell=true \
+    ro.config.max_starting_bg=8 \
+    dalvik.vm.usejit=true \
+    dalvik.vm.dex2oat-filter=speed-profile
+
+# Default Play Integrity fingerprint
+PRODUCT_COPY_FILES += \
+    device/google/muzel/pif.json:$(TARGET_COPY_OUT_PRODUCT)/etc/pif.json
+
+# Bluetooth Hi-Res, SurfaceFlinger fluidity, idle battery & haptics tuning
+PRODUCT_PRODUCT_PROPERTIES += \
+    persist.bluetooth.a2dp_offload.disabled=false \
+    persist.bluetooth.bluetooth_audio_hal.disabled=false \
+    debug.sf.latch_unsignaled=1 \
+    debug.sf.enable_gl_backpressure=1 \
+    wifi.supplicant_scan_interval=180 \
+    persist.sys.haptics.enabled=true
+
+# Visual polish: native SurfaceFlinger background blur & smooth window transitions
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.surface_flinger.supports_background_blur=1 \
+    persist.sys.sf.disable_blurs=0 \
+    ro.launcher.blur.appLaunch=1 \
+    persist.sys.ui.hw=true

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Smooth rounded corners for dialogs, cards and floating windows -->
+    <dimen name="config_dialogCornerRadius">28dp</dimen>
+    <dimen name="config_bottomDialogCornerRadius">28dp</dimen>
+</resources>

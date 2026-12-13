@@ -1,0 +1,15 @@
+{
+  "MANUFACTURER": "Google",
+  "MODEL": "Pixel 6a",
+  "BRAND": "google",
+  "PRODUCT": "bluejay_beta",
+  "DEVICE": "bluejay",
+  "FINGERPRINT": "google/bluejay_beta/bluejay:15/AP31.240617.015/12207491:user/release-keys",
+  "ID": "AP31.240617.015",
+  "INCREMENTAL": "12207491",
+  "RELEASE": "15",
+  "TYPE": "user",
+  "TAGS": "release-keys",
+  "SECURITY_PATCH": "2024-08-05",
+  "FIRST_API_LEVEL": "32"
+}
