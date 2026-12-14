@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+    <privapp-permissions package="com.android.settings">
+        <permission name="android.permission.LOCK_APPS"/>
+    </privapp-permissions>
+</permissions>
