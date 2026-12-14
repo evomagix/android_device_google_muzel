@@ -1,0 +1,13 @@
+on property:sys.boot_completed=1
+    # Red: habilitar BBR si está disponible en el kernel y ajustar colas/buffers TCP
+    write /proc/sys/net/core/default_qdisc fq
+    write /proc/sys/net/ipv4/tcp_congestion_control bbr
+    write /proc/sys/net/ipv4/tcp_fastopen 3
+    write /proc/sys/net/ipv4/tcp_ecn 1
+    write /proc/sys/net/ipv4/tcp_slow_start_after_idle 0
+
+    # Memoria: optimizar MGLRU y compactación para multitarea fluida
+    write /sys/kernel/mm/lru_gen/enabled 7
+    write /sys/kernel/mm/lru_gen/min_ttl_ms 1000
+    write /proc/sys/vm/page-cluster 0
+    write /proc/sys/vm/vfs_cache_pressure 80

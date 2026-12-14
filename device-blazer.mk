@@ -118,3 +118,7 @@ PRODUCT_PRODUCT_PROPERTIES += \
     persist.sys.sf.disable_blurs=0 \
     ro.launcher.blur.appLaunch=1 \
     persist.sys.ui.hw=true
+
+# Network (BBR/TCP) & memory (MGLRU/VM) runtime tuning
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/conf/init.custom.rc:$(TARGET_COPY_OUT_PRODUCT)/etc/init/init.custom.rc
