@@ -22,3 +22,6 @@ SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += \
 include $(DEVICE_PATH)/BoardConfigCommon.mk
 
 include $(VENDOR_PATH)/BoardConfigVendor.mk
+
+# Custom bootanimation
+TARGET_BOOTANIMATION := device/google/muzel/bootanimation.zip
