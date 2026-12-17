@@ -133,3 +133,8 @@ PRODUCT_PRODUCT_PROPERTIES += \
     persist.traced.enable=0 \
     ro.logd.size=262144 \
     ro.surface_flinger.set_idle_timer_ms=1000
+
+# Finer media & call volume steps
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.config.media_vol_steps=25 \
+    ro.config.vc_call_vol_steps=10
