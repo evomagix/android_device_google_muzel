@@ -1,15 +1,15 @@
 {
   "MANUFACTURER": "Google",
-  "MODEL": "Pixel 6a",
+  "MODEL": "Pixel 10 Pro",
   "BRAND": "google",
-  "PRODUCT": "bluejay_beta",
-  "DEVICE": "bluejay",
-  "FINGERPRINT": "google/bluejay_beta/bluejay:15/AP31.240617.015/12207491:user/release-keys",
-  "ID": "AP31.240617.015",
-  "INCREMENTAL": "12207491",
-  "RELEASE": "15",
+  "PRODUCT": "blazer",
+  "DEVICE": "blazer",
+  "FINGERPRINT": "google/blazer/blazer:17/CP3A.261005.005/16271449:user/release-keys",
+  "ID": "CP3A.261005.005",
+  "INCREMENTAL": "16271449",
+  "RELEASE": "17",
   "TYPE": "user",
   "TAGS": "release-keys",
-  "SECURITY_PATCH": "2024-08-05",
-  "FIRST_API_LEVEL": "32"
+  "SECURITY_PATCH": "2026-10-05",
+  "FIRST_API_LEVEL": "36"
 }
