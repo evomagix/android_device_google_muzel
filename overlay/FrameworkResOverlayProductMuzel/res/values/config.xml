@@ -6,4 +6,8 @@
 <resources>
     <!-- For performance and storage reasons, limit the number of fingerprints per user -->
     <integer name="config_fingerprintMaxTemplatesPerUser">4</integer>
+
+    <!-- Faster Light/Deep Doze entry without delaying high-priority push notifications -->
+    <integer name="device_idle_light_after_inactive_to_ms">60000</integer>
+    <integer name="device_idle_idle_pending_to_ms">120000</integer>
 </resources>

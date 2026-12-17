@@ -123,3 +123,13 @@ PRODUCT_PRODUCT_PROPERTIES += \
 # Network (BBR/TCP) & memory (MGLRU/VM) runtime tuning
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/conf/init.custom.rc:$(TARGET_COPY_OUT_PRODUCT)/etc/init/init.custom.rc
+
+# Pre-compile Settings with speed filter
+PRODUCT_DEXPREOPT_SPEED_APPS += \
+    Settings
+
+# Telemetry/logd reduction & LTPO idle refresh timer
+PRODUCT_PRODUCT_PROPERTIES += \
+    persist.traced.enable=0 \
+    ro.logd.size=262144 \
+    ro.surface_flinger.set_idle_timer_ms=1000
