@@ -1,2 +1,6 @@
 blocklist focal_touch
 blocklist syna_touch
+blocklist pixel-debug-test
+blocklist gs-debug-test
+blocklist goog-mba-gdmc-iface-test
+blocklist goog-mba-cpm-iface-test
