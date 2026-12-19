@@ -96,7 +96,7 @@ PRODUCT_PRODUCT_PROPERTIES += \
     persist.sys.webapp_installer.enabled=true \
     persist.wm.debug.desktop_mode_2=true \
     persist.wm.debug.caption_on_shell=true \
-    ro.config.max_starting_bg=8 \
+    ro.config.max_starting_bg=4 \
     dalvik.vm.usejit=true \
     dalvik.vm.dex2oat-filter=speed-profile
 
@@ -104,35 +104,35 @@ PRODUCT_PRODUCT_PROPERTIES += \
 PRODUCT_COPY_FILES += \
     device/google/muzel/pif.json:$(TARGET_COPY_OUT_PRODUCT)/etc/pif.json
 
-# Bluetooth Hi-Res, SurfaceFlinger fluidity, idle battery & haptics tuning
+# Bluetooth Hi-Res, SurfaceFlinger fluidity & haptics tuning
 PRODUCT_PRODUCT_PROPERTIES += \
     persist.bluetooth.a2dp_offload.disabled=false \
     persist.bluetooth.bluetooth_audio_hal.disabled=false \
-    debug.sf.latch_unsignaled=1 \
+    debug.sf.auto_latch_unsignaled=true \
     debug.sf.enable_gl_backpressure=1 \
-    wifi.supplicant_scan_interval=180 \
     persist.sys.haptics.enabled=true
 
 # Visual polish: native SurfaceFlinger background blur & smooth window transitions
 PRODUCT_PRODUCT_PROPERTIES += \
     ro.surface_flinger.supports_background_blur=1 \
     persist.sys.sf.disable_blurs=0 \
-    ro.launcher.blur.appLaunch=1 \
-    persist.sys.ui.hw=true
+    ro.launcher.blur.appLaunch=1
 
 # Network (BBR/TCP) & memory (MGLRU/VM) runtime tuning
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/conf/init.custom.rc:$(TARGET_COPY_OUT_PRODUCT)/etc/init/init.custom.rc
 
-# Pre-compile Settings with speed filter
+# Pre-compile hot system apps with speed filter
 PRODUCT_DEXPREOPT_SPEED_APPS += \
-    Settings
+    Settings \
+    LineageParts \
+    Dialer \
+    Contacts
 
-# Telemetry/logd reduction & LTPO idle refresh timer
+# Telemetry/logd reduction (keep native laguna LTPO 80ms idle timer)
 PRODUCT_PRODUCT_PROPERTIES += \
     persist.traced.enable=0 \
-    ro.logd.size=262144 \
-    ro.surface_flinger.set_idle_timer_ms=1000
+    ro.logd.size=262144
 
 # Finer media & call volume steps
 PRODUCT_PRODUCT_PROPERTIES += \
