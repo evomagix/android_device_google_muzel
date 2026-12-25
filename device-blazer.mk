@@ -100,10 +100,6 @@ PRODUCT_PRODUCT_PROPERTIES += \
     dalvik.vm.usejit=true \
     dalvik.vm.dex2oat-filter=speed-profile
 
-# Default Play Integrity fingerprint
-PRODUCT_COPY_FILES += \
-    device/google/muzel/pif.json:$(TARGET_COPY_OUT_PRODUCT)/etc/pif.json
-
 # Bluetooth Hi-Res, SurfaceFlinger fluidity & haptics tuning
 PRODUCT_PRODUCT_PROPERTIES += \
     persist.bluetooth.a2dp_offload.disabled=false \
