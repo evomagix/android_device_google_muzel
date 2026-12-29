@@ -91,21 +91,33 @@ PRODUCT_COPY_FILES += \
     device/google/muzel/privapp-permissions-launcher3.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-launcher3.xml \
     device/google/muzel/privapp-permissions-settings.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-settings.xml
 
-# Android 18-inspired enhancements (PWA installer, desktop windowing & memory/ART tuning)
+# Android 18-inspired enhancements (PWA installer, desktop windowing & Matrixx/YAAP ART/dexopt tuning)
 PRODUCT_PRODUCT_PROPERTIES += \
     persist.sys.webapp_installer.enabled=true \
     persist.wm.debug.desktop_mode_2=true \
     persist.wm.debug.caption_on_shell=true \
     ro.config.max_starting_bg=4 \
     dalvik.vm.usejit=true \
-    dalvik.vm.dex2oat-filter=speed-profile
+    dalvik.vm.dex2oat-filter=speed-profile \
+    dalvik.vm.image-dex2oat-filter=speed \
+    dalvik.vm.dex2oat-threads=6 \
+    dalvik.vm.boot-dex2oat-threads=8 \
+    dalvik.vm.background-dex2oat-threads=4 \
+    pm.dexopt.install=speed-profile \
+    pm.dexopt.bg-dexopt=speed \
+    pm.dexopt.first-boot=verify \
+    pm.dexopt.boot-after-ota=verify
 
-# Bluetooth Hi-Res, SurfaceFlinger fluidity & haptics tuning
+# Bluetooth Hi-Res, SurfaceFlinger Boost (Matrixx/YAAP fluidity) & haptics tuning
 PRODUCT_PRODUCT_PROPERTIES += \
     persist.bluetooth.a2dp_offload.disabled=false \
     persist.bluetooth.bluetooth_audio_hal.disabled=false \
     debug.sf.auto_latch_unsignaled=true \
     debug.sf.enable_gl_backpressure=1 \
+    debug.sf.enable_adpf_cpu_hint=true \
+    debug.sf.use_phase_offsets_as_durations=1 \
+    debug.sf.predict_hwc_composition_strategy=1 \
+    ro.surface_flinger.enable_frame_rate_override=true \
     persist.sys.haptics.enabled=true
 
 # Visual polish: native SurfaceFlinger background blur & smooth window transitions
@@ -120,7 +132,11 @@ PRODUCT_COPY_FILES += \
 
 # Pre-compile hot system apps with speed filter
 PRODUCT_DEXPREOPT_SPEED_APPS += \
+    SystemUI \
+    Launcher3QuickStep \
     Settings \
+    CustomSettings \
+    Updater \
     LineageParts \
     Dialer \
     Contacts
