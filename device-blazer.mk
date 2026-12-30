@@ -149,7 +149,7 @@ PRODUCT_DEXPREOPT_SPEED_APPS += \
     CustomMusic \
     CustomMessages \
     CustomIME \
-    Updater \
+    CustomUpdater \
     LineageParts
 
 # Telemetry/logd reduction (keep native laguna LTPO 80ms idle timer)
