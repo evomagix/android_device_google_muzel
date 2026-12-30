@@ -142,10 +142,10 @@ PRODUCT_DEXPREOPT_SPEED_APPS += \
     CustomRecorder \
     CustomNotes \
     CustomMail \
+    CustomContacts \
+    CustomDialer \
     Updater \
-    LineageParts \
-    Dialer \
-    Contacts
+    LineageParts
 
 # Telemetry/logd reduction (keep native laguna LTPO 80ms idle timer)
 PRODUCT_PRODUCT_PROPERTIES += \
