@@ -144,6 +144,10 @@ PRODUCT_DEXPREOPT_SPEED_APPS += \
     CustomMail \
     CustomContacts \
     CustomDialer \
+    CustomCalendar \
+    CustomGallery \
+    CustomMusic \
+    CustomMessages \
     Updater \
     LineageParts
 
