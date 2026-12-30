@@ -150,3 +150,12 @@ PRODUCT_PRODUCT_PROPERTIES += \
 PRODUCT_PRODUCT_PROPERTIES += \
     ro.config.media_vol_steps=25 \
     ro.config.vc_call_vol_steps=10
+
+# 16 GB RAM Dalvik heap tuning for blazer (overrides laguna 6 GB defaults)
+PRODUCT_PRODUCT_PROPERTIES += \
+    dalvik.vm.heapstartsize=24m \
+    dalvik.vm.heapgrowthlimit=384m \
+    dalvik.vm.heapsize=768m \
+    dalvik.vm.heaptargetutilization=0.46 \
+    dalvik.vm.heapminfree=8m \
+    dalvik.vm.heapmaxfree=48m
