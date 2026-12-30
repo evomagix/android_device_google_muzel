@@ -137,6 +137,11 @@ PRODUCT_DEXPREOPT_SPEED_APPS += \
     Settings \
     CustomSettings \
     CustomFiles \
+    CustomCalc \
+    CustomClock \
+    CustomRecorder \
+    CustomNotes \
+    CustomMail \
     Updater \
     LineageParts \
     Dialer \
