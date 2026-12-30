@@ -148,6 +148,7 @@ PRODUCT_DEXPREOPT_SPEED_APPS += \
     CustomGallery \
     CustomMusic \
     CustomMessages \
+    CustomIME \
     Updater \
     LineageParts
 
