@@ -131,25 +131,15 @@ PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/conf/init.custom.rc:$(TARGET_COPY_OUT_PRODUCT)/etc/init/init.custom.rc
 
 # Pre-compile hot system apps with speed filter
+# Keep utility Custom* apps on default preopt filter (bg-dexopt compiles them to speed
+# on-device) so system_other.img stays well within BOARD_SUPER_PARTITION_ERROR_LIMIT.
 PRODUCT_DEXPREOPT_SPEED_APPS += \
     SystemUI \
     Launcher3QuickStep \
     Settings \
     CustomSettings \
-    CustomFiles \
-    CustomCalc \
-    CustomClock \
-    CustomRecorder \
-    CustomNotes \
-    CustomMail \
-    CustomContacts \
     CustomDialer \
-    CustomCalendar \
-    CustomGallery \
-    CustomMusic \
-    CustomMessages \
     CustomIME \
-    CustomUpdater \
     LineageParts
 
 # Telemetry/logd reduction (keep native laguna LTPO 80ms idle timer)
