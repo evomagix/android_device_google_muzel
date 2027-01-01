@@ -31,3 +31,7 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     DeviceProduct=$(DEVICE_CODENAME)
 
 $(call inherit-product, $(VENDOR_PATH)/$(DEVICE_CODENAME)-vendor.mk)
+
+# adb root on user builds (toggle in Developer options -> Rooted debugging)
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.adb.root_on_user=true

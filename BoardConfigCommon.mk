@@ -30,3 +30,6 @@ SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += \
 
 # WiFi
 include $(DEVICE_PATH)/wifi/BoardConfig-wifi.mk
+
+# adb root on user builds: build the su SELinux domain on user
+BOARD_SEPOLICY_M4DEFS += target_adb_root_on_user=true
